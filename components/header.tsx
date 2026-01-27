@@ -108,7 +108,9 @@ export function Header() {
                 className="hidden md:block p-2"
                 aria-label="Account"
               >
-                <User size={20} />
+                <Link href="/orders">
+                  <User size={20} />
+                </Link>
               </motion.button>
               <motion.button
                 whileHover={{ scale: 1.1 }}
@@ -124,10 +126,12 @@ export function Header() {
                 className="p-2 relative"
                 aria-label="Shopping bag"
               >
-                <ShoppingBag size={20} />
-                <span className="absolute -top-1 -right-1 w-5 h-5 bg-accent text-accent-foreground text-xs rounded-full flex items-center justify-center">
-                  3
-                </span>
+                <Link href="/cart" className="flex items-center">
+                  <ShoppingBag size={20} />
+                  <span className="absolute -top-1 -right-1 w-5 h-5 bg-accent text-accent-foreground text-xs rounded-full flex items-center justify-center">
+                    3
+                  </span>
+                </Link>
               </motion.button>
             </div>
           </div>
