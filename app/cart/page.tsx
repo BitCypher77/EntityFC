@@ -23,7 +23,8 @@ export default function CartPage() {
       setCartItems(items)
       calculateTotal(items)
     } catch (error) {
-      console.error('[v0] Fetch cart error:', error)
+      console.log('[v0] Fetch cart error:', (error as Error).message)
+      setCartItems([])
     } finally {
       setIsLoading(false)
     }
@@ -43,7 +44,8 @@ export default function CartPage() {
       setCartItems(updated)
       calculateTotal(updated)
     } catch (error) {
-      console.error('[v0] Remove from cart error:', error)
+      console.log('[v0] Remove from cart error:', (error as Error).message)
+      alert('Please sign in to manage your cart')
     }
   }
 
@@ -57,7 +59,8 @@ export default function CartPage() {
       setCartItems(updated)
       calculateTotal(updated)
     } catch (error) {
-      console.error('[v0] Update quantity error:', error)
+      console.log('[v0] Update quantity error:', (error as Error).message)
+      alert('Please sign in to manage your cart')
     }
   }
 
@@ -83,9 +86,14 @@ export default function CartPage() {
         {cartItems.length === 0 ? (
           <div className="text-center py-16">
             <p className="text-lg text-muted-foreground mb-6">Your bag is empty</p>
-            <Link href="/" className="inline-block bg-foreground text-background px-8 py-3 rounded font-medium hover:bg-foreground/90 transition">
-              Continue Shopping
-            </Link>
+            <div className="space-y-4">
+              <Link href="/shop" className="inline-block bg-foreground text-background px-8 py-3 rounded font-medium hover:bg-foreground/90 transition">
+                Continue Shopping
+              </Link>
+              <p className="text-sm text-muted-foreground mt-4">
+                <Link href="/auth/login" className="underline hover:text-foreground">Sign in</Link> to view your saved items and orders
+              </p>
+            </div>
           </div>
         ) : (
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">

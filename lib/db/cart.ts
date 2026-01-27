@@ -4,9 +4,10 @@ import { createClient } from '@/lib/supabase/server'
 
 export async function getCartItems() {
   const supabase = await createClient()
-  const { data: { user }, error: userError } = await supabase.auth.getUser()
+  const { data: { user } } = await supabase.auth.getUser()
   
-  if (userError || !user) throw new Error('Unauthorized')
+  // If no user is authenticated, return empty cart
+  if (!user) return []
 
   const { data, error } = await supabase
     .from('cart')
@@ -14,14 +15,14 @@ export async function getCartItems() {
     .eq('user_id', user.id)
 
   if (error) throw error
-  return data
+  return data || []
 }
 
 export async function addToCart(variantId: string, quantity: number) {
   const supabase = await createClient()
-  const { data: { user }, error: userError } = await supabase.auth.getUser()
+  const { data: { user } } = await supabase.auth.getUser()
   
-  if (userError || !user) throw new Error('Unauthorized')
+  if (!user) throw new Error('Please sign in to add items to cart')
 
   // Check if item already in cart
   const { data: existing } = await supabase
@@ -53,9 +54,9 @@ export async function addToCart(variantId: string, quantity: number) {
 
 export async function removeFromCart(cartItemId: string) {
   const supabase = await createClient()
-  const { data: { user }, error: userError } = await supabase.auth.getUser()
+  const { data: { user } } = await supabase.auth.getUser()
   
-  if (userError || !user) throw new Error('Unauthorized')
+  if (!user) throw new Error('Please sign in to manage your cart')
 
   const { error } = await supabase
     .from('cart')
@@ -68,9 +69,9 @@ export async function removeFromCart(cartItemId: string) {
 
 export async function updateCartQuantity(cartItemId: string, quantity: number) {
   const supabase = await createClient()
-  const { data: { user }, error: userError } = await supabase.auth.getUser()
+  const { data: { user } } = await supabase.auth.getUser()
   
-  if (userError || !user) throw new Error('Unauthorized')
+  if (!user) throw new Error('Please sign in to manage your cart')
 
   const { error } = await supabase
     .from('cart')
@@ -83,9 +84,9 @@ export async function updateCartQuantity(cartItemId: string, quantity: number) {
 
 export async function clearCart() {
   const supabase = await createClient()
-  const { data: { user }, error: userError } = await supabase.auth.getUser()
+  const { data: { user } } = await supabase.auth.getUser()
   
-  if (userError || !user) throw new Error('Unauthorized')
+  if (!user) throw new Error('Please sign in to manage your cart')
 
   const { error } = await supabase
     .from('cart')

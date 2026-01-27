@@ -6,7 +6,7 @@ export async function getProducts(limit = 12, offset = 0) {
   const supabase = await createClient()
   const { data, error, count } = await supabase
     .from('products')
-    .select('*, variants(*), categories(*), reviews(rating)', { count: 'exact' })
+    .select('*, product_variants(*), categories(*)')
     .range(offset, offset + limit - 1)
 
   if (error) throw error
@@ -17,7 +17,7 @@ export async function getProductById(id: string) {
   const supabase = await createClient()
   const { data, error } = await supabase
     .from('products')
-    .select('*, variants(*), categories(*), reviews(*, profiles(full_name, avatar_url))')
+    .select('*, product_variants(*), categories(*)')
     .eq('id', id)
     .single()
 
@@ -29,7 +29,7 @@ export async function searchProducts(query: string, limit = 20) {
   const supabase = await createClient()
   const { data, error } = await supabase
     .from('products')
-    .select('*, variants(*), categories(*)')
+    .select('*, product_variants(*), categories(*)')
     .ilike('name', `%${query}%`)
     .limit(limit)
 
@@ -41,7 +41,7 @@ export async function getProductsByCategory(categoryId: string, limit = 12, offs
   const supabase = await createClient()
   const { data, error, count } = await supabase
     .from('products')
-    .select('*, variants(*)', { count: 'exact' })
+    .select('*, product_variants(*)', { count: 'exact' })
     .eq('category_id', categoryId)
     .range(offset, offset + limit - 1)
 

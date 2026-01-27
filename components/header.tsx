@@ -108,7 +108,7 @@ export function Header() {
                 className="hidden md:block p-2"
                 aria-label="Account"
               >
-                <Link href="/orders">
+                <Link href="/account">
                   <User size={20} />
                 </Link>
               </motion.button>
