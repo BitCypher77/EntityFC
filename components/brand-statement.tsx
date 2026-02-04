@@ -16,13 +16,14 @@ export function BrandStatement() {
             viewport={{ once: true }}
             className="flex justify-center"
           >
-            <div className="relative w-full max-w-sm">
+            <div className="relative w-full max-w-md">
               <Image
-                src="/images/brand-logo.jpg"
+                src="/images/brand-logo-4k.jpg"
                 alt="EntityFashionCloset Brand"
-                width={300}
-                height={400}
-                className="w-full h-auto drop-shadow-lg"
+                width={600}
+                height={800}
+                className="w-full h-auto drop-shadow-2xl"
+                priority
               />
             </div>
           </motion.div>
