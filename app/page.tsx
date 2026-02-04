@@ -4,7 +4,6 @@ import { HeroSection } from '@/components/hero-section'
 import { CategoriesSection } from '@/components/categories-section'
 import { FeaturedProducts } from '@/components/featured-products'
 import { EditorialSection } from '@/components/editorial-section'
-import { DesignersMarquee } from '@/components/designers-marquee'
 import { ProductShowcase3D } from '@/components/product-showcase-3d'
 import { NewsletterSection } from '@/components/newsletter-section'
 import { Footer } from '@/components/footer'
@@ -33,7 +32,6 @@ export default async function Home() {
       <CategoriesSection categories={categories} />
       <FeaturedProducts products={products} />
       <EditorialSection />
-      <DesignersMarquee />
       <ProductShowcase3D />
       <NewsletterSection />
       <Footer />
