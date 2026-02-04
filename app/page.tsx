@@ -10,8 +10,21 @@ import { NewsletterSection } from '@/components/newsletter-section'
 import { Footer } from '@/components/footer'
 
 export default async function Home() {
-  const { products } = await getProducts(12)
-  const categories = await getCategories()
+  let products = []
+  let categories = []
+
+  try {
+    const result = await getProducts(12)
+    products = result.products || []
+  } catch (error) {
+    console.error('[v0] Failed to fetch products:', error)
+  }
+
+  try {
+    categories = await getCategories()
+  } catch (error) {
+    console.error('[v0] Failed to fetch categories:', error)
+  }
 
   return (
     <main className="min-h-screen overflow-x-hidden bg-background">

@@ -5,36 +5,50 @@ import { motion, useInView } from "framer-motion"
 import Image from "next/image"
 import Link from "next/link"
 
-const categories = [
+const defaultCategories = [
   {
     name: "Clothing",
     count: "12,458 items",
     image: "/images/category-clothing.jpg",
-    href: "#clothing"
+    href: "/shop?category=clothing"
   },
   {
     name: "Bags",
     count: "8,234 items",
     image: "/images/category-bags.jpg",
-    href: "#bags"
+    href: "/shop?category=bags"
   },
   {
     name: "Shoes",
     count: "15,672 items",
     image: "/images/category-shoes.jpg",
-    href: "#shoes"
+    href: "/shop?category=shoes"
   },
   {
     name: "Accessories",
     count: "6,891 items",
     image: "/images/category-accessories.jpg",
-    href: "#accessories"
+    href: "/shop?category=accessories"
   }
 ]
 
-export function CategoriesSection() {
+interface CategoryItem {
+  id?: string
+  name: string
+  count?: string
+  image?: string
+  href?: string
+}
+
+interface CategoriesSectionProps {
+  categories?: CategoryItem[]
+}
+
+export function CategoriesSection({ categories = [] }: CategoriesSectionProps) {
   const ref = useRef<HTMLDivElement>(null)
   const isInView = useInView(ref, { once: true, margin: "-100px" })
+
+  const displayCategories = categories.length > 0 ? categories : defaultCategories
 
   return (
     <section ref={ref} className="py-20 md:py-32 bg-background">
@@ -54,14 +68,14 @@ export function CategoriesSection() {
         </motion.div>
 
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
-          {categories.map((category, index) => (
+          {displayCategories.map((category, index) => (
             <motion.div
               key={category.name}
               initial={{ opacity: 0, y: 50 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.8, delay: index * 0.15 }}
             >
-              <Link href={category.href} className="group block relative overflow-hidden">
+              <Link href={category.href || "/shop"} className="group block relative overflow-hidden">
                 <div className="aspect-[3/4] relative overflow-hidden">
                   <Image
                     src={category.image || "/placeholder.svg"}
@@ -79,9 +93,11 @@ export function CategoriesSection() {
                   <h3 className="font-serif text-xl md:text-2xl mb-1 group-hover:text-accent transition-colors">
                     {category.name}
                   </h3>
-                  <p className="text-sm text-muted-foreground">
-                    {category.count}
-                  </p>
+                  {category.count && (
+                    <p className="text-sm text-muted-foreground">
+                      {category.count}
+                    </p>
+                  )}
                 </div>
               </Link>
             </motion.div>

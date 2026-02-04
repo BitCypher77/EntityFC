@@ -27,7 +27,7 @@ export default function ShopPage() {
       const { products: fetchedProducts } = await getProducts(100)
       const fetchedCategories = await getCategories()
 
-      let filtered = fetchedProducts
+      let filtered = fetchedProducts || []
 
       // Filter by category
       if (selectedCategory) {
@@ -47,9 +47,11 @@ export default function ShopPage() {
       }
 
       setProducts(filtered)
-      setCategories(fetchedCategories)
+      setCategories(fetchedCategories || [])
     } catch (error) {
-      console.error('Error loading shop data:', error)
+      console.log('[v0] Error loading shop data:', error)
+      setProducts([])
+      setCategories([])
     } finally {
       setIsLoading(false)
     }

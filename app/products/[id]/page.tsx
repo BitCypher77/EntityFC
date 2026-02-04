@@ -28,8 +28,8 @@ export default function ProductDetailPage({ params }: ProductDetailPageProps) {
       await addToCart(selectedVariant, quantity)
       alert('Added to cart!')
     } catch (error) {
-      console.error('[v0] Add to cart error:', error)
-      alert('Failed to add to cart')
+      console.log('[v0] Add to cart error:', (error as Error).message)
+      alert('Please sign in to add items to cart')
     } finally {
       setIsLoading(false)
     }
