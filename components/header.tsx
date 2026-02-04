@@ -64,14 +64,14 @@ export function Header() {
             {/* Logo */}
             <Link href="/" className="flex-shrink-0">
               <motion.div 
-                className="flex items-center gap-1"
+                className="flex items-center gap-2"
                 whileHover={{ scale: 1.02 }}
                 transition={{ duration: 0.2 }}
               >
-                <span className="font-[family-name:var(--font-script)] text-xl md:text-2xl lg:text-3xl text-foreground whitespace-nowrap">
-                  Entity<span className="text-accent">Fashion</span>Closet
+                <span className="font-[family-name:var(--font-script)] text-2xl md:text-3xl lg:text-4xl text-[#FF1493] whitespace-nowrap font-bold">
+                  Curling
                 </span>
-                <span className="text-accent text-base md:text-lg">🎀</span>
+                <span className="text-[#FF1493] text-base md:text-lg">🎀</span>
               </motion.div>
             </Link>
 

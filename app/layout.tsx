@@ -15,8 +15,8 @@ const _greatVibes = Great_Vibes({
 });
 
 export const metadata: Metadata = {
-  title: 'EntityFashionCloset 🎀 | The Global Destination For Modern Luxury',
-  description: 'Discover designer fashion from over 700 boutiques. Shop the latest womenswear, shoes, bags and accessories at EntityFashionCloset.',
+  title: 'Curling Fashion Closet 🎀 | Luxury Fashion Boutique',
+  description: 'Discover curated designer fashion. Luxury is in the details. Thank you for trusting us with your style.',
   generator: 'v0.app',
   icons: {
     icon: [

@@ -56,15 +56,18 @@ export function Footer() {
           {/* Brand Column */}
           <div className="col-span-2 md:col-span-3 lg:col-span-2">
             <Link href="/" className="inline-block mb-6">
-              <div className="flex items-center gap-1.5">
-                <span className="font-[family-name:var(--font-script)] text-3xl md:text-4xl text-primary-foreground whitespace-nowrap">
-                  Entity<span className="text-accent">Fashion</span>Closet
+              <div className="flex items-center gap-2">
+                <span className="font-[family-name:var(--font-script)] text-3xl md:text-4xl text-primary-foreground font-bold whitespace-nowrap">
+                  Curling
                 </span>
-                <span className="text-accent text-xl">🎀</span>
+                <span className="text-primary-foreground text-xl">🎀</span>
               </div>
             </Link>
+            <p className="text-primary-foreground/70 text-sm leading-relaxed mb-4 max-w-sm font-medium italic">
+              "Luxury is in the details. Thank you for trusting us with your style."
+            </p>
             <p className="text-primary-foreground/70 text-sm leading-relaxed mb-6 max-w-sm">
-              The global destination for modern luxury. Discover designer fashion from over 700 boutiques worldwide at EntityFashionCloset.
+              Discover curated designer fashion crafted with elegance and care. Every piece tells a story of sophistication and timeless beauty.
             </p>
             
             {/* Contact Info */}
@@ -183,7 +186,7 @@ export function Footer() {
               ))}
             </div>
             <p className="text-xs text-primary-foreground/50">
-              © 2026 EntityFashionCloset 🎀 All rights reserved.
+              © 2026 Curling Fashion Closet 🎀 All rights reserved.
             </p>
           </div>
         </div>
