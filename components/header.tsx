@@ -51,11 +51,11 @@ export function Header() {
         </motion.div>
 
         <div className="max-w-[1800px] mx-auto px-4 md:px-8">
-          <div className="flex items-center justify-between h-16 md:h-20">
+          <div className="flex items-center justify-between h-16 md:h-20 gap-4">
             {/* Mobile Menu Button */}
             <button
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className="lg:hidden p-2 -ml-2"
+              className="lg:hidden p-2 -ml-2 flex-shrink-0"
               aria-label="Toggle menu"
             >
               {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
@@ -68,20 +68,20 @@ export function Header() {
                 whileHover={{ scale: 1.02 }}
                 transition={{ duration: 0.2 }}
               >
-                <span className="font-[family-name:var(--font-script)] text-2xl md:text-4xl text-foreground whitespace-nowrap">
+                <span className="font-[family-name:var(--font-script)] text-xl md:text-2xl lg:text-3xl text-foreground whitespace-nowrap">
                   Entity<span className="text-accent">Fashion</span>Closet
                 </span>
-                <span className="text-accent text-lg md:text-xl">🎀</span>
+                <span className="text-accent text-base md:text-lg">🎀</span>
               </motion.div>
             </Link>
 
             {/* Desktop Navigation */}
-            <nav className="hidden lg:flex items-center gap-8">
+            <nav className="hidden lg:flex items-center gap-6 flex-1 justify-center">
               {navItems.map((item) => (
                 <Link
                   key={item.name}
                   href={item.href}
-                  className={`text-sm tracking-wide transition-colors duration-300 hover:text-accent relative group ${
+                  className={`text-sm tracking-wide transition-colors duration-300 hover:text-accent relative group whitespace-nowrap ${
                     item.highlight ? "text-accent font-medium" : "text-foreground"
                   }`}
                 >
@@ -92,7 +92,7 @@ export function Header() {
             </nav>
 
             {/* Actions */}
-            <div className="flex items-center gap-4 md:gap-6">
+            <div className="flex items-center gap-3 md:gap-4 flex-shrink-0">
               <motion.button
                 whileHover={{ scale: 1.1 }}
                 whileTap={{ scale: 0.95 }}
