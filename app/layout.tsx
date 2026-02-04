@@ -15,8 +15,8 @@ const _greatVibes = Great_Vibes({
 });
 
 export const metadata: Metadata = {
-  title: 'Curling Fashion Closet 🎀 | Luxury Fashion Boutique',
-  description: 'Discover curated designer fashion. Luxury is in the details. Thank you for trusting us with your style.',
+  title: 'EntityFashionCloset 🎀 | Luxury Designer Fashion',
+  description: 'Luxury is in the details. Thank you for trusting us with your style. Discover curated designer fashion.',
   generator: 'v0.app',
   icons: {
     icon: [

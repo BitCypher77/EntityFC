@@ -57,10 +57,10 @@ export function Footer() {
           <div className="col-span-2 md:col-span-3 lg:col-span-2">
             <Link href="/" className="inline-block mb-6">
               <div className="flex items-center gap-2">
-                <span className="font-[family-name:var(--font-script)] text-3xl md:text-4xl text-primary-foreground font-bold whitespace-nowrap">
-                  Curling
+                <span className="font-[family-name:var(--font-script)] text-2xl md:text-3xl text-primary-foreground font-bold whitespace-nowrap">
+                  Entity<span className="text-primary-foreground/80">Fashion</span>Closet
                 </span>
-                <span className="text-primary-foreground text-xl">🎀</span>
+                <span className="text-primary-foreground text-lg">🎀</span>
               </div>
             </Link>
             <p className="text-primary-foreground/70 text-sm leading-relaxed mb-4 max-w-sm font-medium italic">
@@ -186,7 +186,7 @@ export function Footer() {
               ))}
             </div>
             <p className="text-xs text-primary-foreground/50">
-              © 2026 Curling Fashion Closet 🎀 All rights reserved.
+              © 2026 EntityFashionCloset 🎀 All rights reserved.
             </p>
           </div>
         </div>

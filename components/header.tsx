@@ -68,8 +68,8 @@ export function Header() {
                 whileHover={{ scale: 1.02 }}
                 transition={{ duration: 0.2 }}
               >
-                <span className="font-[family-name:var(--font-script)] text-2xl md:text-3xl lg:text-4xl text-[#FF1493] whitespace-nowrap font-bold">
-                  Curling
+                <span className="font-[family-name:var(--font-script)] text-xl md:text-2xl lg:text-3xl text-[#FF1493] whitespace-nowrap font-bold">
+                  Entity<span className="text-foreground">Fashion</span>Closet
                 </span>
                 <span className="text-[#FF1493] text-base md:text-lg">🎀</span>
               </motion.div>
