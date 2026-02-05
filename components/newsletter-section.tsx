@@ -5,17 +5,26 @@ import React from "react"
 import { useRef, useState } from "react"
 import { motion, useInView } from "framer-motion"
 import { ArrowRight, Check } from "lucide-react"
+import { handleNewsletterSignup } from "@/lib/notifications/handlers"
 
 export function NewsletterSection() {
   const ref = useRef<HTMLDivElement>(null)
   const isInView = useInView(ref, { once: true, margin: "-100px" })
   const [email, setEmail] = useState("")
   const [isSubmitted, setIsSubmitted] = useState(false)
+  const [loading, setLoading] = useState(false)
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     if (email) {
-      setIsSubmitted(true)
+      setLoading(true)
+      const result = await handleNewsletterSignup(email)
+      if (result.success) {
+        setIsSubmitted(true)
+        setEmail("")
+        setTimeout(() => setIsSubmitted(false), 5000)
+      }
+      setLoading(false)
     }
   }
 
@@ -58,15 +67,17 @@ export function NewsletterSection() {
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="Enter your email"
                   required
-                  className="flex-1 px-6 py-4 bg-card text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-accent transition-shadow"
+                  disabled={loading}
+                  className="flex-1 px-6 py-4 bg-card text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-accent transition-shadow disabled:opacity-50"
                 />
                 <motion.button
                   whileHover={{ scale: 1.02 }}
                   whileTap={{ scale: 0.98 }}
                   type="submit"
-                  className="group flex items-center justify-center gap-2 bg-foreground text-background px-8 py-4 text-sm tracking-wider hover:bg-accent transition-colors"
+                  disabled={loading}
+                  className="group flex items-center justify-center gap-2 bg-foreground text-background px-8 py-4 text-sm tracking-wider hover:bg-accent transition-colors disabled:opacity-50"
                 >
-                  Subscribe
+                  {loading ? "Subscribing..." : "Subscribe"}
                   <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
                 </motion.button>
               </>
