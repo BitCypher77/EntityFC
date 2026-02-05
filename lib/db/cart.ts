@@ -12,7 +12,7 @@ export async function getCartItems() {
     if (!user) return []
 
     const { data, error } = await supabase
-      .from('cart')
+      .from('carts')
       .select('*, product_variants(*, products(*))')
       .eq('user_id', user.id)
 
@@ -30,7 +30,7 @@ export async function addToCart(variantId: string, quantity: number) {
 
     // Check if item already in cart
     const { data: existing } = await supabase
-      .from('cart')
+      .from('carts')
       .select('id, quantity')
       .eq('user_id', user.id)
       .eq('variant_id', variantId)
@@ -38,7 +38,7 @@ export async function addToCart(variantId: string, quantity: number) {
 
     if (existing) {
       const { error } = await supabase
-        .from('cart')
+        .from('carts')
         .update({ quantity: existing.quantity + quantity })
         .eq('id', existing.id)
 
@@ -47,7 +47,7 @@ export async function addToCart(variantId: string, quantity: number) {
     }
 
     const { data, error } = await supabase
-      .from('cart')
+      .from('carts')
       .insert([{ user_id: user.id, variant_id: variantId, quantity }])
       .select()
       .single()
@@ -65,7 +65,7 @@ export async function removeFromCart(cartItemId: string) {
     if (!user) throw new Error('Please sign in to manage your cart')
 
     const { error } = await supabase
-      .from('cart')
+      .from('carts')
       .delete()
       .eq('id', cartItemId)
       .eq('user_id', user.id)
@@ -82,7 +82,7 @@ export async function updateCartQuantity(cartItemId: string, quantity: number) {
     if (!user) throw new Error('Please sign in to manage your cart')
 
     const { error } = await supabase
-      .from('cart')
+      .from('carts')
       .update({ quantity })
       .eq('id', cartItemId)
       .eq('user_id', user.id)
@@ -99,7 +99,7 @@ export async function clearCart() {
     if (!user) throw new Error('Please sign in to manage your cart')
 
     const { error } = await supabase
-      .from('cart')
+      .from('carts')
       .delete()
       .eq('user_id', user.id)
 
