@@ -6,7 +6,7 @@ import { Footer } from '@/components/footer'
 import { submitContactForm } from '@/lib/db/contact-forms'
 import { useState } from 'react'
 
-export default function ContactClient() {
+export function ContactClient() {
   const [formData, setFormData] = useState({
     name: '',
     email: '',
