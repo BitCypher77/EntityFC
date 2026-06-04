@@ -6,13 +6,13 @@ import { Search, User, Heart, ShoppingBag, Menu, X } from "lucide-react"
 import { motion, AnimatePresence } from "framer-motion"
 
 const navItems = [
-  { name: "New In", href: "#new" },
-  { name: "Designers", href: "#designers" },
-  { name: "Clothing", href: "#clothing" },
-  { name: "Shoes", href: "#shoes" },
-  { name: "Bags", href: "#bags" },
-  { name: "Accessories", href: "#accessories" },
-  { name: "Sale", href: "#sale", highlight: true },
+  { name: "Shop", href: "/shop" },
+  { name: "Blog", href: "/blog" },
+  { name: "About", href: "/about" },
+  { name: "Services", href: "/services" },
+  { name: "Contact", href: "/contact" },
+  { name: "Testimonials", href: "/testimonials" },
+  { name: "Sale", href: "/shop?sort=sale", highlight: true },
 ]
 
 export function Header() {
@@ -102,24 +102,26 @@ export function Header() {
               >
                 <Search size={20} />
               </motion.button>
-              <motion.button
-                whileHover={{ scale: 1.1 }}
-                whileTap={{ scale: 0.95 }}
-                className="hidden md:block p-2"
-                aria-label="Account"
-              >
-                <Link href="/account">
+              <Link href="/account">
+                <motion.button
+                  whileHover={{ scale: 1.1 }}
+                  whileTap={{ scale: 0.95 }}
+                  className="hidden md:block p-2"
+                  aria-label="Account"
+                >
                   <User size={20} />
-                </Link>
-              </motion.button>
-              <motion.button
-                whileHover={{ scale: 1.1 }}
-                whileTap={{ scale: 0.95 }}
-                className="hidden md:block p-2"
-                aria-label="Wishlist"
-              >
-                <Heart size={20} />
-              </motion.button>
+                </motion.button>
+              </Link>
+              <Link href="/wishlist">
+                <motion.button
+                  whileHover={{ scale: 1.1 }}
+                  whileTap={{ scale: 0.95 }}
+                  className="hidden md:block p-2"
+                  aria-label="Wishlist"
+                >
+                  <Heart size={20} />
+                </motion.button>
+              </Link>
               <motion.button
                 whileHover={{ scale: 1.1 }}
                 whileTap={{ scale: 0.95 }}

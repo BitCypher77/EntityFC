@@ -6,41 +6,41 @@ import { Instagram, Facebook, Twitter, Youtube, MapPin, Phone, Mail } from "luci
 
 const footerLinks = {
   shop: [
-    { name: "New In", href: "#" },
-    { name: "Clothing", href: "#" },
-    { name: "Shoes", href: "#" },
-    { name: "Bags", href: "#" },
-    { name: "Accessories", href: "#" },
-    { name: "Sale", href: "#" }
+    { name: "Shop All", href: "/shop" },
+    { name: "Blog", href: "/blog" },
+    { name: "Testimonials", href: "/testimonials" },
+    { name: "Sale", href: "/shop?sort=sale" },
+    { name: "Wishlist", href: "/wishlist" },
+    { name: "Search", href: "/search" }
   ],
   help: [
-    { name: "Customer Service", href: "#" },
-    { name: "Track Order", href: "#" },
-    { name: "Returns & Refunds", href: "#" },
-    { name: "Shipping Info", href: "#" },
-    { name: "Size Guide", href: "#" },
-    { name: "Contact Us", href: "#" }
+    { name: "Customer Service", href: "/contact" },
+    { name: "Track Order", href: "/orders" },
+    { name: "Returns & Refunds", href: "/returns" },
+    { name: "Cart", href: "/cart" },
+    { name: "Checkout", href: "/checkout" },
+    { name: "Contact Us", href: "/contact" }
   ],
   company: [
-    { name: "About Us", href: "#" },
-    { name: "Careers", href: "#" },
-    { name: "Press", href: "#" },
-    { name: "Sustainability", href: "#" },
-    { name: "Affiliates", href: "#" }
+    { name: "About Us", href: "/about" },
+    { name: "Services", href: "/services" },
+    { name: "Account", href: "/account" },
+    { name: "Blog", href: "/blog" },
+    { name: "Admin", href: "/admin" }
   ],
   legal: [
-    { name: "Terms & Conditions", href: "#" },
-    { name: "Privacy Policy", href: "#" },
-    { name: "Cookie Policy", href: "#" },
-    { name: "Accessibility", href: "#" }
+    { name: "Terms & Conditions", href: "/" },
+    { name: "Privacy Policy", href: "/" },
+    { name: "Cookie Policy", href: "/" },
+    { name: "Accessibility", href: "/" }
   ]
 }
 
 const socialLinks = [
-  { icon: Instagram, href: "#", label: "Instagram" },
-  { icon: Facebook, href: "#", label: "Facebook" },
-  { icon: Twitter, href: "#", label: "Twitter" },
-  { icon: Youtube, href: "#", label: "Youtube" }
+  { icon: Instagram, href: "https://instagram.com/entityfashioncloset", label: "Instagram" },
+  { icon: Facebook, href: "https://facebook.com/entityfashioncloset", label: "Facebook" },
+  { icon: Twitter, href: "https://twitter.com/entityfashion", label: "Twitter" },
+  { icon: Youtube, href: "https://youtube.com/@entityfashioncloset", label: "Youtube" }
 ]
 
 const paymentMethods = [
@@ -92,6 +92,8 @@ export function Footer() {
                 <motion.a
                   key={social.label}
                   href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   whileHover={{ scale: 1.1, y: -2 }}
                   whileTap={{ scale: 0.95 }}
                   className="w-10 h-10 flex items-center justify-center border border-primary-foreground/20 hover:border-primary-foreground hover:bg-primary-foreground/10 transition-colors"
